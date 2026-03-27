@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi Panel{% endblock %}
+
+{% block content %}
+<div class="layout-container section-space-sm">
+    {% if socio %}
+    <section class="panel-surface panel-hero">
+        <div class="panel-hero-grid">
+            <div>
+                <span class="eyebrow mb-3"><i class="bi bi-house-heart"></i> Mi panel</span>
+                <h1 class="mb-3">Hola, {{ user.first_name|default:user.username }}. Todo lo importante de tu experiencia deportiva vive acá.</h1>
+                <p class="hero-copy mb-4">Revisá tu estado como socio, la situación de tu cuota y las comunicaciones del club desde un entorno más claro, más calmo y más profesional.</p>
+                <div class="hero-actions">
+                    <a href="{% url 'accounts:perfil' %}" class="btn btn-primary">Actualizar mi perfil</a>
+                    <a href="{% url 'accounts:comunicaciones' %}" class="btn btn-outline-primary">Abrir comunicaciones</a>
+                </div>
+            </div>
+            <div class="kpi-stack">
+                <div class="stat-card">
+                    <span class="small-label">Estado de socio</span>
+                    <div class="metric-card-value">{{ socio.get_estado_display }}</div>
+                    <div class="metric-label">Tu cuenta se mantiene al día con información y seguimiento visible.</div>
+                </div>
+                <div class="stat-card">
+                    <span class="small-label">Mensajes nuevos</span>
+                    <div class="metric-card-value">{{ comunicaciones_no_leidas }}</div>
+                    <div class="metric-label">Comunicaciones pendientes de lectura.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel-grid">
+        <div class="premium-card h-100">
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                <div>
+                    <span class="eyebrow mb-3"><i class="bi bi-person-badge"></i> Cuenta</span>
+                    <h3 class="mb-0">Tu perfil de socio</h3>
+                </div>
+                <span class="badge bg-{% if socio.estado == 'ACTIVO' %}success{% elif socio.estado == 'PENDIENTE' %}warning{% else %}secondary{% endif %}">{{ socio.get_estado_display }}</span>
+            </div>
+            {% if socio.estado == 'PENDIENTE' %}
+            <div class="alert alert-warning mb-4">Tu cuenta está pendiente de activación por un administrador.</div>
+            {% endif %}
+            <div class="profile-list">
+                <div class="profile-item"><span class="profile-label">DNI</span><strong>{{ socio.documento }}</strong></div>
+                <div class="profile-item"><span class="profile-label">Email</span><strong>{{ user.email }}</strong></div>
+                <div class="profile-item"><span class="profile-label">Telefono</span><strong>{{ socio.telefono|default:"-" }}</strong></div>
+            </div>
+            <div class="split-actions mt-4">
+                <a href="{% url 'accounts:perfil' %}" class="btn btn-outline-primary">Editar datos</a>
+            </div>
+        </div>
+
+        <div class="premium-card h-100">
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                <div>
+                    <span class="eyebrow mb-3"><i class="bi bi-credit-card"></i> Cuota</span>
+                    <h3 class="mb-0">Estado actual</h3>
+                </div>
+                {% if ultima_cuota %}
+                <span class="badge bg-{% if ultima_cuota.estado == 'PAGADA' %}success{% elif ultima_cuota.estado == 'VENCIDA' %}danger{% else %}warning{% endif %}">{{ ultima_cuota.get_estado_display }}</span>
+                {% endif %}
+            </div>
+            {% if ultima_cuota %}
+                <div class="metric-card-value mb-2">${{ ultima_cuota.monto }}</div>
+                <div class="metric-label mb-4">{{ ultima_cuota.periodo }} · vence {{ ultima_cuota.fecha_vencimiento|date:"d/m/Y" }}</div>
+                {% if ultima_cuota.estado == 'PAGADA' %}
+                    <div class="notice-card">Pago registrado el {{ ultima_cuota.fecha_pago|date:"d/m/Y" }}.</div>
+                {% elif ultima_cuota.estado == 'VENCIDA' %}
+                    <div class="notice-card">La cuota se encuentra vencida. Si ya regularizaste la situación, podés esperar la actualización administrativa.</div>
+                {% else %}
+                    <div class="notice-card">Tu cuota está pendiente. Encontrá el historial completo y el detalle desde esta sección.</div>
+                {% endif %}
+            {% else %}
+                <div class="empty-state px-0 py-2 text-start">
+                    <i class="bi bi-wallet2"></i>
+                    <p class="mb-0">Todavía no hay cuotas registradas para tu cuenta. Contactá a la administración si necesitás asistencia.</p>
+                </div>
+            {% endif %}
+            <div class="split-actions mt-4">
+                <a href="{% url 'accounts:cuota' %}" class="btn btn-outline-primary">Ver historial completo</a>
+            </div>
+        </div>
+
+        <div class="premium-card h-100">
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                <div>
+                    <span class="eyebrow mb-3"><i class="bi bi-envelope-paper"></i> Comunicaciones</span>
+                    <h3 class="mb-0">Tu bandeja del club</h3>
+                </div>
+                <span class="badge bg-{% if comunicaciones_no_leidas > 0 %}danger{% else %}success{% endif %}">{{ comunicaciones_no_leidas }}</span>
+            </div>
+            <div class="metric-card-value mb-2">{{ comunicaciones_no_leidas }}</div>
+            <div class="metric-label mb-4">mensaje(s) pendientes de lectura</div>
+            <div class="notice-card">Encontrá novedades, avisos y recordatorios del club sin depender de cadenas de mensajes desordenadas.</div>
+            <div class="split-actions mt-4">
+                <a href="{% url 'accounts:comunicaciones' %}" class="btn btn-outline-primary">Ver bandeja</a>
+            </div>
+        </div>
+    </section>
+    
+    {% else %}
+    <div class="notice-card empty-state">
+        <i class="bi bi-exclamation-triangle"></i>
+        <p class="mb-0">Tu usuario no tiene un perfil de socio asociado. Contactá a la administración para completar la configuración.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

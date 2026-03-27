@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}Club Deportivo{% endblock %}
+
+{% block content %}
+<section class="section-space-sm">
+    <div class="layout-container hero-grid">
+        <div class="hero-surface">
+            <div class="hero-panel">
+                <span class="eyebrow"><i class="bi bi-stars"></i> Comunidad deportiva premium</span>
+                <h1 class="display-title">Entrená con orden, energía y una experiencia a la altura.</h1>
+                <p class="hero-copy">Gestionamos actividades, seguimiento del socio y administración interna con una propuesta más humana, más clara y más profesional. El club como espacio vivo, no como trámite.</p>
+                <div class="hero-actions">
+                    <a href="{% url 'accounts:register' %}" class="btn btn-primary">Quiero asociarme</a>
+                    <a href="{% url 'activities:list' %}" class="btn btn-outline-primary">Explorar actividades</a>
+                </div>
+            </div>
+            <div class="hero-metrics">
+                <div class="hero-metric-card">
+                    <span class="hero-metric-value">{{ actividades|length }}</span>
+                    <span class="hero-metric-label">actividades destacadas</span>
+                </div>
+                <div class="hero-metric-card">
+                    <span class="hero-metric-value">365</span>
+                    <span class="hero-metric-label">dias para entrenar mejor</span>
+                </div>
+                <div class="hero-metric-card">
+                    <span class="hero-metric-value">1</span>
+                    <span class="hero-metric-label">panel simple para todo</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-grid gap-3">
+            <div class="premium-card h-100">
+                <span class="eyebrow mb-3"><i class="bi bi-lightning-charge"></i> Vision</span>
+                {% if banners and banners.0.titulo %}
+                    <h3 class="section-card-title">{{ banners.0.titulo }}</h3>
+                    <p class="section-card-copy mb-4">{{ banners.0.subtitulo|default:"Un club donde entrenar bien, organizarte mejor y sentir que cada interacción fue pensada con criterio." }}</p>
+                    {% if banners.0.url_boton %}
+                        <a href="{{ banners.0.url_boton }}" class="btn btn-outline-primary">{{ banners.0.texto_boton|default:"Descubrir más" }}</a>
+                    {% endif %}
+                {% else %}
+                    <h3 class="section-card-title">Una experiencia deportiva mejor diseñada.</h3>
+                    <p class="section-card-copy mb-0">Menos fricción, más claridad y una propuesta visual a la altura de un club que quiere crecer con orden y calidad.</p>
+                {% endif %}
+            </div>
+            <div class="premium-card h-100">
+                <span class="eyebrow mb-3"><i class="bi bi-geo-alt"></i> Presencia</span>
+                <div class="profile-list">
+                    <div class="profile-item"><span class="profile-label">Direccion</span><strong>{{ config.direccion|default:"A definir" }}</strong></div>
+                    <div class="profile-item"><span class="profile-label">Telefono</span><strong>{{ config.telefono|default:"A definir" }}</strong></div>
+                    <div class="profile-item"><span class="profile-label">Email</span><strong>{{ config.email|default:"info@gestionclubes.com" }}</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-space">
+    <div class="layout-container">
+        <div class="section-heading d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3">
+            <div>
+                <span class="eyebrow mb-3"><i class="bi bi-grid"></i> Actividades</span>
+                <h2>Propuestas para todas las edades, con un criterio claro y profesores visibles.</h2>
+            </div>
+            <a href="{% url 'activities:list' %}" class="btn btn-outline-primary">Ver todas</a>
+        </div>
+
+        {% if actividades %}
+        <div class="feature-grid">
+            {% for actividad in actividades %}
+            <article class="premium-card feature-card h-100">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                    <span class="icon-wrap"><i class="bi bi-trophy"></i></span>
+                    <span class="badge bg-light text-dark border">{{ actividad.get_frecuencia_pago_display }}</span>
+                </div>
+                <h3 class="section-card-title">{{ actividad.nombre }}</h3>
+                <p class="section-card-copy">{{ actividad.descripcion|truncatechars:110 }}</p>
+                <div class="d-flex justify-content-between align-items-center mt-4 pt-2">
+                    <div>
+                        <div class="profile-label">Valor</div>
+                        <strong class="fs-4 text-primary">${{ actividad.precio }}</strong>
+                    </div>
+                    {% if actividad.profesor %}
+                    <div class="text-end">
+                        <div class="profile-label">Profesor</div>
+                        <strong>{{ actividad.profesor.nombre }}</strong>
+                    </div>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="notice-card empty-state">
+            <i class="bi bi-calendar-event"></i>
+            <p class="mb-0">Pronto vas a ver nuevas actividades disponibles para socios y familias.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section-space">
+    <div class="layout-container info-grid">
+        <div class="premium-card">
+            <span class="eyebrow mb-3"><i class="bi bi-person-heart"></i> Equipo</span>
+            <h2 class="mb-3">Profesores visibles, comunicación clara y seguimiento simple.</h2>
+            <p class="section-card-copy">Queremos que cada socio sepa qué hace, con quién entrena y cómo está su situación sin depender de procesos opacos o interfaces frías.</p>
+            <div class="split-actions mt-4">
+                <a href="{% url 'teachers:list' %}" class="btn btn-primary">Conocer profesores</a>
+                <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary">Ingresar al panel</a>
+            </div>
+        </div>
+        <div class="premium-card">
+            <span class="eyebrow mb-3"><i class="bi bi-clock"></i> Atencion</span>
+            <div class="profile-list">
+                <div class="profile-item"><span class="profile-label">Lunes a Viernes</span><strong>08:00 - 20:00</strong></div>
+                <div class="profile-item"><span class="profile-label">Sabados</span><strong>09:00 - 14:00</strong></div>
+                <div class="profile-item"><span class="profile-label">Domingos</span><strong>Cerrado</strong></div>
+            </div>
+            <div class="notice-card mt-4">
+                <strong class="d-block mb-2">Un club con ritmo real</strong>
+                <span class="muted-copy">La experiencia digital tiene que acompañar al movimiento del club, no entorpecerlo. Esa es la lógica del rediseño.</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

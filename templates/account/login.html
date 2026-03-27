@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar Sesion - Club Deportivo{% endblock %}
+
+{% block content %}
+<div class="layout-container section-space-sm page-top-space">
+    <div class="auth-shell">
+        <section class="auth-panel featured">
+            <div>
+                <span class="eyebrow mb-3"><i class="bi bi-box-arrow-in-right"></i> Acceso</span>
+                <h1 class="mb-3">Tu club, tu panel y toda la informacion importante en un solo lugar.</h1>
+                <p class="hero-copy mb-4">Ingresa para revisar tu cuota, tus mensajes y el estado general de tu cuenta desde una experiencia simple, clara y moderna.</p>
+            </div>
+            <div class="quick-facts">
+                <div class="quick-fact">
+                    <span class="icon-wrap"><i class="bi bi-credit-card"></i></span>
+                    <div>
+                        <strong class="d-block mb-1">Cuotas y estado al instante</strong>
+                        <span class="helper-copy">Sin depender de mensajes informales ni procesos poco claros.</span>
+                    </div>
+                </div>
+                <div class="quick-fact">
+                    <span class="icon-wrap"><i class="bi bi-envelope-paper"></i></span>
+                    <div>
+                        <strong class="d-block mb-1">Comunicaciones ordenadas</strong>
+                        <span class="helper-copy">Todo lo que el club te envia queda reunido en tu bandeja.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-panel">
+            <span class="eyebrow mb-3"><i class="bi bi-person-circle"></i> Iniciar sesion</span>
+            <h2 class="mb-2">Bienvenido de nuevo</h2>
+            <p class="form-section-copy">Usa tu usuario y contrasena para acceder a tu cuenta.</p>
+
+            <form method="post" class="auth-form-grid">
+                {% csrf_token %}
+                {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+                <div>
+                    <label for="id_username" class="form-label">Usuario</label>
+                    <input type="text" name="username" class="form-control" id="id_username" required value="{{ username|default:'' }}">
+                </div>
+
+                <div>
+                    <label for="id_password" class="form-label">Contrasena</label>
+                    <input type="password" name="password" class="form-control" id="id_password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+            </form>
+
+            <div class="auth-footer-links">
+                <a href="{% url 'accounts:password_reset' %}">Olvidaste tu contrasena?</a>
+                <span class="helper-copy">Todavia no sos socio? <a href="{% url 'accounts:register' %}">Crea tu cuenta</a></span>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

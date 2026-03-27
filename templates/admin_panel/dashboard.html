@@ -1,0 +1,70 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="layout-container section-space-sm">
+    <section class="panel-surface panel-hero mb-4">
+        <div class="panel-hero-grid">
+            <div>
+                <span class="eyebrow mb-3"><i class="bi bi-command"></i> Operacion del club</span>
+                <h1 class="mb-3">Un dashboard más claro para tomar decisiones rápidas sin perder contexto.</h1>
+                <p class="hero-copy mb-4">Todo lo importante del club reunido en una vista priorizada: socios, ingresos, comunicaciones y alertas operativas.</p>
+                <div class="hero-actions">
+                    <a href="{% url 'admin_panel:socios_list' %}" class="btn btn-primary">Gestionar socios</a>
+                    <a href="{% url 'admin_panel:cuotas_list' %}" class="btn btn-outline-primary">Revisar cuotas</a>
+                </div>
+            </div>
+            <div class="kpi-stack">
+                <div class="stat-card">
+                    <span class="small-label">Socios totales</span>
+                    <div class="metric-card-value">{{ total_socios }}</div>
+                    <div class="metric-label">Base total registrada en el sistema.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-kpi-grid mb-4">
+        <article class="stat-card">
+            <span class="icon-wrap"><i class="bi bi-people"></i></span>
+            <div class="metric-card-value">{{ socios_activos }}</div>
+            <div class="metric-label">socios activos de {{ total_socios }} totales</div>
+            <div class="split-actions mt-4"><a href="{% url 'admin_panel:socios_list' %}" class="btn btn-outline-primary">Ver socios</a></div>
+        </article>
+        <article class="stat-card">
+            <span class="icon-wrap"><i class="bi bi-exclamation-triangle"></i></span>
+            <div class="metric-card-value">{{ vencidas }}</div>
+            <div class="metric-label">cuotas vencidas que requieren seguimiento</div>
+            <div class="split-actions mt-4"><a href="{% url 'admin_panel:cuotas_list' %}?estado=VENCIDA" class="btn btn-outline-primary">Ver vencidas</a></div>
+        </article>
+        <article class="stat-card">
+            <span class="icon-wrap"><i class="bi bi-cash-stack"></i></span>
+            <div class="metric-card-value">${{ ingresos_mes|floatformat:2 }}</div>
+            <div class="metric-label">ingresos registrados durante el mes actual</div>
+            <div class="split-actions mt-4"><a href="{% url 'admin_panel:cuotas_list' %}" class="btn btn-outline-primary">Abrir cuotas</a></div>
+        </article>
+    </section>
+
+    <section class="dashboard-grid-wide">
+        <div class="premium-card h-100">
+            <span class="eyebrow mb-3"><i class="bi bi-lightning-charge"></i> Estado general</span>
+            <h2 class="mb-3">El panel prioriza acción sobre ruido.</h2>
+            <p class="section-card-copy mb-4">La lógica del rediseño admin es que puedas ver números clave, detectar alertas y ejecutar decisiones sin navegar por una interfaz pesada o genérica.</p>
+            <div class="profile-list">
+                <div class="profile-item"><span class="profile-label">Actividades activas</span><strong>{{ total_actividades }}</strong></div>
+                <div class="profile-item"><span class="profile-label">Comunicaciones del mes</span><strong>{{ comunicaciones_mes }}</strong></div>
+                <div class="profile-item"><span class="profile-label">Vista preferida</span><strong>Operativa y clara</strong></div>
+            </div>
+        </div>
+        <div class="premium-card h-100">
+            <span class="eyebrow mb-3"><i class="bi bi-arrow-up-right"></i> Accesos rápidos</span>
+            <div class="d-grid gap-3">
+                <a href="{% url 'admin_panel:cuotas_list' %}" class="btn btn-primary">Administrar cuotas</a>
+                <a href="{% url 'admin_panel:comunicacion_create' %}" class="btn btn-outline-primary">Nueva comunicación</a>
+                <a href="{% url 'admin:index' %}" class="btn btn-outline-secondary">Abrir Django Admin</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

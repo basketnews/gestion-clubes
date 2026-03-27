@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi Cuota{% endblock %}
+
+{% block content %}
+<div class="layout-container section-space-sm">
+    <section class="panel-surface panel-hero mb-4">
+        <div class="panel-hero-grid">
+            <div>
+                <span class="eyebrow mb-3"><i class="bi bi-wallet2"></i> Mi cuota</span>
+                <h1 class="mb-3">Tu estado de pago, el período vigente y el historial completo en un mismo lugar.</h1>
+                <p class="hero-copy mb-0">La información importante tiene que ser directa: qué período corresponde, cuánto vale, cuándo venció y si ya fue registrado.</p>
+            </div>
+            <div class="kpi-stack">
+                <div class="stat-card">
+                    <span class="small-label">Periodo actual</span>
+                    <div class="metric-card-value">{% if ultima_cuota %}{{ ultima_cuota.periodo }}{% else %}-{% endif %}</div>
+                    <div class="metric-label">Resumen del último movimiento registrado.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    {% if ultima_cuota %}
+    <div class="profile-grid mb-4">
+        <div class="profile-shell">
+            <span class="eyebrow mb-3"><i class="bi bi-check2-circle"></i> Estado actual</span>
+            <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-4">
+                <div>
+                    <h3 class="mb-2">{{ ultima_cuota.periodo }}</h3>
+                    <div class="metric-card-value">${{ ultima_cuota.monto }}</div>
+                </div>
+                <span class="badge bg-{% if ultima_cuota.estado == 'PAGADA' %}success{% elif ultima_cuota.estado == 'VENCIDA' %}danger{% else %}warning{% endif %}">{{ ultima_cuota.get_estado_display }}</span>
+            </div>
+            <div class="profile-list">
+                <div class="profile-item"><span class="profile-label">Vencimiento</span><strong>{{ ultima_cuota.fecha_vencimiento|date:"d/m/Y" }}</strong></div>
+                <div class="profile-item"><span class="profile-label">Pago</span><strong>{{ ultima_cuota.fecha_pago|date:"d/m/Y"|default:"Pendiente" }}</strong></div>
+            </div>
+        </div>
+        <div class="profile-shell">
+            <span class="eyebrow mb-3"><i class="bi bi-info-circle"></i> Lectura rápida</span>
+            {% if ultima_cuota.estado == 'PAGADA' %}
+                <div class="notice-card">La cuota fue registrada correctamente y el período actual ya figura como pagado.</div>
+            {% elif ultima_cuota.estado == 'VENCIDA' %}
+                <div class="notice-card">El período está vencido. Si ya abonaste, esperá la actualización administrativa o escribinos.</div>
+            {% else %}
+                <div class="notice-card">La cuota sigue pendiente. Tenés el detalle completo y el histórico más abajo.</div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+    
+    <div class="section-toolbar">
+        <div>
+            <span class="eyebrow mb-2"><i class="bi bi-clock-history"></i> Historial</span>
+            <h2 class="mb-0">Todos tus períodos registrados</h2>
+        </div>
+        <a href="{% url 'accounts:dashboard' %}" class="btn btn-outline-secondary">Volver al panel</a>
+    </div>
+
+    <div class="table-shell">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Período</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                    <th>Fecha de Pago</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cuota in cuotas %}
+                <tr>
+                    <td>{{ cuota.periodo }}</td>
+                    <td>${{ cuota.monto }}</td>
+                    <td>
+                        <span class="badge bg-{% if cuota.estado == 'PAGADA' %}success{% elif cuota.estado == 'VENCIDA' %}danger{% else %}warning{% endif %}">{{ cuota.get_estado_display }}</span>
+                    </td>
+                    <td>{{ cuota.fecha_pago|date:"d/m/Y"|default:"-" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">
+                        <div class="empty-state">
+                            <i class="bi bi-receipt"></i>
+                            <p class="mb-0">No hay cuotas registradas por el momento.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+</div>
+{% endblock %}

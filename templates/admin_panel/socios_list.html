@@ -1,0 +1,82 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Socios{% endblock %}
+
+{% block content %}
+<div class="layout-container section-space-sm">
+    <div class="section-toolbar">
+        <div>
+            <span class="eyebrow mb-2"><i class="bi bi-people"></i> Comunidad</span>
+            <h1 class="mb-0">Socios</h1>
+        </div>
+        <a href="{% url 'admin_panel:socio_create' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Nuevo Socio
+        </a>
+    </div>
+    
+    <form method="get" class="toolbar-surface mb-4">
+        <div class="toolbar-grid" style="grid-template-columns: minmax(0, 1.7fr) minmax(180px, 0.8fr) auto auto;">
+            <div class="input-group">
+                <input type="text" name="q" class="form-control" 
+                       placeholder="Buscar por nombre, email, DNI..." 
+                       value="{{ request.GET.q }}">
+                <button class="btn btn-outline-primary" type="submit">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+            <select name="estado" class="form-select">
+                <option value="">Todos los estados</option>
+                <option value="ACTIVO" {% if request.GET.estado == 'ACTIVO' %}selected{% endif %}>Activos</option>
+                <option value="PENDIENTE" {% if request.GET.estado == 'PENDIENTE' %}selected{% endif %}>Pendientes</option>
+                <option value="INACTIVO" {% if request.GET.estado == 'INACTIVO' %}selected{% endif %}>Inactivos</option>
+            </select>
+            <button type="submit" class="btn btn-outline-primary">Aplicar</button>
+            <a href="{% url 'admin_panel:socios_list' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-x-circle"></i> Limpiar
+            </a>
+    </form>
+    
+    <div class="table-shell">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>DNI</th>
+                    <th>Estado</th>
+                    <th>Fecha de Alta</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for socio in socios %}
+                <tr>
+                    <td><strong>{{ socio.user.get_full_name }}</strong></td>
+                    <td>{{ socio.user.email }}</td>
+                    <td>{{ socio.documento }}</td>
+                    <td>
+                        <span class="badge bg-{% if socio.estado == 'ACTIVO' %}success{% elif socio.estado == 'PENDIENTE' %}warning{% else %}secondary{% endif %}">{{ socio.get_estado_display }}</span>
+                    </td>
+                    <td>{{ socio.fecha_alta|date:"d/m/Y" }}</td>
+                    <td>
+                        <div class="list-actions">
+                            <a href="{% url 'admin_panel:socio_detail' socio.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i> Ver</a>
+                            <a href="{% url 'admin_panel:socio_update' socio.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> Editar</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-state">
+                            <i class="bi bi-people"></i>
+                            <p class="mb-0">No hay socios que coincidan con los filtros actuales.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

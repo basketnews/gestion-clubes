@@ -1,0 +1,54 @@
+{% load static user_tags %}
+<div class="site-navbar-wrap">
+<nav class="navbar navbar-expand-lg navbar-light site-navbar">
+    <div class="container-fluid px-0">
+        <a class="navbar-brand" href="{% url 'public_site:home' %}">
+            <span class="brand-mark"><i class="bi bi-activity"></i></span>
+            <span class="brand-copy">
+                <span class="brand-wordmark">Club Deportivo</span>
+                <span class="brand-subtitle">Movimiento, bienestar y comunidad</span>
+            </span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'activities:list' %}">Actividades</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'teachers:list' %}">Profesores</a>
+                </li>
+                {% if user.is_authenticated and user|has_socio %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:dashboard' %}">Mi Panel</a>
+                    </li>
+                    {% if user.is_staff %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Admin</a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{% url 'admin_panel:dashboard' %}">Panel Admin</a></li>
+                                <li><a class="dropdown-item" href="{% url 'admin:index' %}">Django Admin</a></li>
+                            </ul>
+                        </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="nav-link btn btn-link">Salir</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:login' %}">Ingresar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-cta btn btn-primary text-white" href="{% url 'accounts:register' %}">Asociate</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+</div>

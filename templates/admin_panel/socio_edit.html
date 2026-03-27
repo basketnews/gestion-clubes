@@ -1,0 +1,40 @@
+{% extends 'admin_panel/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Editar Socio{% endblock %}
+
+{% block content %}
+<div class="layout-container section-space-sm">
+    <div class="section-toolbar">
+        <div>
+            <span class="eyebrow mb-2"><i class="bi bi-pencil-square"></i> Socios</span>
+            <h1 class="mb-0">Editar {{ socio.user.get_full_name }}</h1>
+        </div>
+        <a href="{% url 'admin_panel:socio_detail' socio.pk %}" class="btn btn-outline-secondary">Volver al detalle</a>
+    </div>
+
+    <form method="post" class="auth-form-grid">
+        {% csrf_token %}
+        <div class="admin-form-grid two-col">
+            <section class="admin-form-panel">
+                <span class="eyebrow mb-3"><i class="bi bi-person"></i> Usuario</span>
+                <h2 class="mb-2">Identidad y contacto</h2>
+                <p class="form-section-copy">Actualiza nombre, apellido y email del usuario.</p>
+                {% crispy user_form %}
+            </section>
+
+            <section class="admin-form-panel">
+                <span class="eyebrow mb-3"><i class="bi bi-person-badge"></i> Estado</span>
+                <h2 class="mb-2">Ficha del socio</h2>
+                <p class="form-section-copy">Controla estado, telefono y datos administrativos vinculados.</p>
+                {% crispy socio_form %}
+            </section>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success"><i class="bi bi-check-circle"></i> Guardar cambios</button>
+            <a href="{% url 'admin_panel:socio_detail' socio.pk %}" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

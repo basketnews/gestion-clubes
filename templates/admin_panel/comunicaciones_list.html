@@ -1,0 +1,43 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Comunicaciones{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="bi bi-envelope"></i> Comunicaciones</h1>
+        <a href="{% url 'admin_panel:comunicacion_create' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Nueva Comunicación
+        </a>
+    </div>
+    
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Título</th>
+                <th>Tipo</th>
+                <th>Destinos</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for com in comunicaciones %}
+            <tr>
+                <td>{{ com.titulo }}</td>
+                <td>
+                    <span class="badge bg-{% if com.tipo_destino == 'GENERAL' %}info{% else %}secondary{% endif %}">
+                        {{ com.get_tipo_destino_display }}
+                    </span>
+                </td>
+                <td>{{ com.destinos.count }}</td>
+                <td>{{ com.fecha_envio|date:"d/m/Y H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center text-muted py-4">No hay comunicaciones</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

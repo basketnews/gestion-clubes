@@ -1,0 +1,35 @@
+<footer class="site-footer">
+    <div class="layout-container">
+        <div class="site-footer-card">
+            <div class="row g-4 align-items-end">
+                <div class="col-lg-6">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="brand-mark"><i class="bi bi-activity"></i></span>
+                        <div>
+                            <div class="brand-wordmark">Club Deportivo</div>
+                            <div class="site-footer-meta">Experiencias deportivas con una atención humana y precisa.</div>
+                        </div>
+                    </div>
+                    <p class="mb-0 site-footer-meta">Un espacio pensado para entrenar mejor, organizar tu vida deportiva y mantener una comunicación clara entre socios, profesores y administración.</p>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="mb-3">Contacto</h6>
+                    <div class="site-footer-meta d-grid gap-2">
+                        <span><i class="bi bi-geo-alt me-2"></i>Club Deportivo</span>
+                        <span><i class="bi bi-telephone me-2"></i>Atención administrativa</span>
+                        <span><i class="bi bi-envelope me-2"></i>info@gestionclubes.com</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 text-lg-end">
+                    <h6 class="mb-3">Navegación</h6>
+                    <div class="d-grid gap-2">
+                        <a class="site-footer-meta" href="{% url 'activities:list' %}">Actividades</a>
+                        <a class="site-footer-meta" href="{% url 'teachers:list' %}">Profesores</a>
+                        <a class="site-footer-meta" href="{% url 'accounts:login' %}">Mi cuenta</a>
+                    </div>
+                    <p class="site-footer-meta mt-4 mb-0">&copy; {% now "Y" %} Club Deportivo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

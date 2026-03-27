@@ -1,0 +1,86 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Nueva Comunicacion{% endblock %}
+
+{% block content %}
+<div class="layout-container section-space-sm">
+    <div class="section-toolbar">
+        <div>
+            <span class="eyebrow mb-2"><i class="bi bi-envelope"></i> Comunicacion</span>
+            <h1 class="mb-0">Nueva comunicacion</h1>
+        </div>
+        <a href="{% url 'admin_panel:comunicaciones_list' %}" class="btn btn-outline-secondary">Volver al listado</a>
+    </div>
+
+    <form method="post" class="auth-form-grid">
+        {% csrf_token %}
+        <div class="admin-form-grid two-col">
+            <section class="admin-form-panel">
+                <span class="eyebrow mb-3"><i class="bi bi-sliders"></i> Configuracion</span>
+                <h2 class="mb-2">Destinatarios</h2>
+                <p class="form-section-copy">Elegí si la comunicacion va a todo el club o a un socio puntual.</p>
+
+                <div class="mb-3">
+                    <label class="form-label">Tipo de destinatario</label>
+                    <select name="tipo_destino" id="tipoDestino" class="form-select" required>
+                        <option value="GENERAL">General - Todos los socios activos</option>
+                        <option value="INDIVIDUAL">Individual - Seleccionar socio</option>
+                    </select>
+                </div>
+
+                <div class="mb-3" id="socioSelect" style="display: none;">
+                    <label class="form-label">Socio</label>
+                    <select name="socio_id" class="form-select">
+                        <option value="">Seleccionar socio...</option>
+                        {% for socio in socios %}
+                        <option value="{{ socio.pk }}">{{ socio.user.get_full_name }} ({{ socio.documento }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="notice-card mt-4">
+                    <strong class="d-block mb-2">Canal interno del club</strong>
+                    <span class="helper-copy">La comunicacion se envia por el sistema y, segun configuracion, tambien puede notificarse por email.</span>
+                </div>
+            </section>
+
+            <section class="admin-form-panel">
+                <span class="eyebrow mb-3"><i class="bi bi-pencil-square"></i> Contenido</span>
+                <h2 class="mb-2">Mensaje</h2>
+                <p class="form-section-copy">Escribí un titulo claro y un mensaje breve, directo y facil de leer.</p>
+
+                <div class="mb-3">
+                    <label class="form-label">Titulo</label>
+                    <input type="text" name="titulo" class="form-control" required placeholder="Ej: Recordatorio de pago">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Contenido</label>
+                    <textarea name="contenido" class="form-control" required placeholder="Escribi el mensaje..."></textarea>
+                </div>
+            </section>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success"><i class="bi bi-send"></i> Enviar comunicacion</button>
+            <a href="{% url 'admin_panel:comunicaciones_list' %}" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<script>
+var tipoDestino = document.getElementById('tipoDestino');
+var socioSelect = document.getElementById('socioSelect');
+
+function toggleSocioSelect() {
+    if (tipoDestino.value === 'INDIVIDUAL') {
+        socioSelect.style.display = 'block';
+    } else {
+        socioSelect.style.display = 'none';
+    }
+}
+
+tipoDestino.addEventListener('change', toggleSocioSelect);
+toggleSocioSelect();
+</script>
+{% endblock %}

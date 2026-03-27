@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ actividad.nombre }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'activities:list' %}">Actividades</a></li>
+            <li class="breadcrumb-item active">{{ actividad.nombre }}</li>
+        </ol>
+    </nav>
+    
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                {% if actividad.imagen %}
+                    <img src="{{ actividad.imagen.url }}" class="card-img-top" alt="{{ actividad.nombre }}" style="max-height: 400px; object-fit: cover;">
+                {% else %}
+                    <div class="card-img-top bg-gradient d-flex align-items-center justify-content-center" style="height: 200px; background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);">
+                        <i class="bi bi-calendar-event text-white" style="font-size: 4rem;"></i>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h1 class="card-title">{{ actividad.nombre }}</h1>
+                    <p class="card-text">{{ actividad.descripcion|linebreaks }}</p>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-clock"></i> Horarios</h5>
+                </div>
+                <div class="card-body">
+                    {% if actividad.horarios.all %}
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Día</th>
+                                    <th>Horario</th>
+                                    <th>Lugar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for horario in actividad.horarios.all %}
+                                <tr>
+                                    <td>{{ horario.get_dia_semana_display }}</td>
+                                    <td>{{ horario.hora_inicio|time:"H:i" }} - {{ horario.hora_fin|time:"H:i" }}</td>
+                                    <td>{{ horario.lugar|default:"-" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="text-muted mb-0">Horarios por confirmar</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-currency-dollar"></i> Precio</h5>
+                </div>
+                <div class="card-body text-center">
+                    <h2 class="text-primary mb-0">${{ actividad.precio }}</h2>
+                    <p class="text-muted">por {{ actividad.get_frecuencia_pago_display|lower }}</p>
+                </div>
+            </div>
+            
+            {% if actividad.profesor %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-person-badge"></i> Profesor</h5>
+                </div>
+                <div class="card-body text-center">
+                    {% if actividad.profesor.foto %}
+                        <img src="{{ actividad.profesor.foto.url }}" alt="{{ actividad.profesor.nombre }}" 
+                             class="rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                    {% else %}
+                        <div class="rounded-circle bg-secondary d-inline-flex align-items-center justify-content-center mb-3" style="width: 100px; height: 100px;">
+                            <span class="text-white display-6">{{ actividad.profesor.nombre.0 }}</span>
+                        </div>
+                    {% endif %}
+                    <h5>{{ actividad.profesor.nombre }}</h5>
+                    <p class="text-muted mb-3">{{ actividad.profesor.disciplina }}</p>
+                    <a href="{% url 'teachers:detail' actividad.profesor.pk %}" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-person"></i> Ver perfil
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+            
+            <div class="card">
+                <div class="card-body">
+                    <h5><i class="bi bi-gift"></i> ¿Querés probar?</h5>
+                    <p class="text-muted">Solicitá una clase de prueba gratuita.</p>
+                    {% if user.is_authenticated %}
+                        <form method="post" action="{% url 'activities:solicitar' actividad.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="bi bi-calendar-plus"></i> Solicitar clase de prueba
+                            </button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'accounts:login' %}?next={% url 'activities:detail' actividad.pk %}" class="btn btn-success w-100">
+                            <i class="bi bi-box-arrow-in-right"></i> Ingresá para solicitar
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

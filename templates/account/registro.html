@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Registro{% endblock %}
+
+{% block content %}
+<div class="layout-container section-space-sm page-top-space">
+    <div class="auth-shell">
+        <section class="auth-panel featured">
+            <div>
+                <span class="eyebrow mb-3"><i class="bi bi-person-plus"></i> Alta de socio</span>
+                <h1 class="mb-3">Sumate al club con un registro claro, breve y pensado para avanzar sin friccion.</h1>
+                <p class="hero-copy mb-4">Creamos una experiencia de alta mas prolija para que tus datos queden completos desde el inicio y la administracion pueda activarte sin vueltas.</p>
+            </div>
+            <div class="quick-facts">
+                <div class="quick-fact">
+                    <span class="icon-wrap"><i class="bi bi-shield-check"></i></span>
+                    <div>
+                        <strong class="d-block mb-1">Cuenta segura</strong>
+                        <span class="helper-copy">Elegis tus credenciales y mantenes tus datos personales ordenados.</span>
+                    </div>
+                </div>
+                <div class="quick-fact">
+                    <span class="icon-wrap"><i class="bi bi-hourglass-split"></i></span>
+                    <div>
+                        <strong class="d-block mb-1">Activacion administrativa</strong>
+                        <span class="helper-copy">Tu cuenta queda pendiente hasta la validacion del club.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-panel">
+            <span class="eyebrow mb-3"><i class="bi bi-person-vcard"></i> Registro</span>
+            <h2 class="mb-2">Crea tu cuenta</h2>
+            <p class="form-section-copy">Completa los datos basicos para generar tu acceso y tu perfil inicial de socio.</p>
+
+            <form method="post" class="auth-form-grid">
+                {% csrf_token %}
+
+                <div>
+                    <h3 class="form-section-title">Datos de usuario</h3>
+                    <p class="form-section-copy">Informacion necesaria para ingresar al sistema.</p>
+                    <div class="admin-form-grid two-col">
+                        {{ form.first_name|as_crispy_field }}
+                        {{ form.last_name|as_crispy_field }}
+                    </div>
+                    {{ form.username|as_crispy_field }}
+                    {{ form.email|as_crispy_field }}
+                    <div class="admin-form-grid two-col">
+                        {{ form.password1|as_crispy_field }}
+                        {{ form.password2|as_crispy_field }}
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="form-section-title">Datos personales</h3>
+                    <p class="form-section-copy">Se usan para asociarte correctamente dentro del club.</p>
+                    {{ form.documento|as_crispy_field }}
+                    <div class="admin-form-grid two-col">
+                        {{ form.telefono|as_crispy_field }}
+                        {{ form.fecha_nacimiento|as_crispy_field }}
+                    </div>
+                </div>
+
+                <div class="notice-card">
+                    <strong class="d-block mb-2">Importante</strong>
+                    <span class="helper-copy">Tu cuenta quedara <strong>pendiente de activacion</strong> hasta que la administracion valide el alta.</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-check-circle"></i> Registrarme</button>
+            </form>
+
+            <div class="auth-footer-links">
+                <span class="helper-copy">Ya tenes cuenta? <a href="{% url 'accounts:login' %}">Ingresa</a></span>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

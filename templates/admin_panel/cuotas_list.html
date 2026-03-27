@@ -1,0 +1,108 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Cuotas{% endblock %}
+
+{% block content %}
+<div class="layout-container section-space-sm">
+    <section class="section-toolbar">
+        <div>
+            <span class="eyebrow mb-2"><i class="bi bi-credit-card"></i> Tesoreria</span>
+            <h1 class="mb-0">Control de cuotas</h1>
+        </div>
+        <form method="post" action="{% url 'admin_panel:generar_cuotas' %}" class="toolbar-surface">
+            {% csrf_token %}
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <select name="mes" class="form-select" style="width: 100px;">
+                    {% for m in months %}
+                        <option value="{{ m }}" {% if m == current_month %}selected{% endif %}>{{ m }}</option>
+                    {% endfor %}
+                </select>
+                <select name="anio" class="form-select" style="width: 100px;">
+                    {% for y in years %}
+                    <option value="{{ y }}" {% if y == current_year %}selected{% endif %}>{{ y }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-plus-circle"></i> Generar Mes
+                </button>
+            </div>
+        </form>
+    </section>
+    
+    <form method="get" class="toolbar-surface mb-4">
+        <div class="toolbar-grid">
+            <div class="input-group">
+                <input type="text" name="q" class="form-control" 
+                       placeholder="Buscar socio..." 
+                       value="{{ request.GET.q }}">
+                <button class="btn btn-outline-primary" type="submit">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+            <select name="estado" class="form-select">
+                <option value="">Estado</option>
+                <option value="PENDIENTE" {% if request.GET.estado == 'PENDIENTE' %}selected{% endif %}>Pendiente</option>
+                <option value="PAGADA" {% if request.GET.estado == 'PAGADA' %}selected{% endif %}>Pagada</option>
+                <option value="VENCIDA" {% if request.GET.estado == 'VENCIDA' %}selected{% endif %}>Vencida</option>
+            </select>
+            <button type="submit" class="btn btn-outline-primary w-100">Filtrar</button>
+            <a href="{% url 'admin_panel:cuotas_list' %}" class="btn btn-outline-secondary w-100">
+                <i class="bi bi-x-circle"></i> Limpiar
+            </a>
+    </form>
+    
+    <div class="table-shell">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Socio</th>
+                    <th>DNI</th>
+                    <th>Período</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                    <th>Vencimiento</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cuota in cuotas %}
+                <tr>
+                    <td>
+                        <strong>{{ cuota.socio.user.get_full_name }}</strong>
+                        <div class="metric-label">{{ cuota.socio.user.email }}</div>
+                    </td>
+                    <td>{{ cuota.socio.documento }}</td>
+                    <td>{{ cuota.periodo }}</td>
+                    <td>${{ cuota.monto }}</td>
+                    <td>
+                        <span class="badge bg-{% if cuota.estado == 'PAGADA' %}success{% elif cuota.estado == 'VENCIDA' %}danger{% else %}warning{% endif %}">{{ cuota.get_estado_display }}</span>
+                    </td>
+                    <td>{{ cuota.fecha_vencimiento|date:"d/m/Y" }}</td>
+                    <td>
+                        {% if cuota.estado != 'PAGADA' %}
+                        <form method="post" action="{% url 'admin_panel:cuota_pagar' cuota.pk %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-success">
+                                <i class="bi bi-check-circle"></i> Marcar pagada
+                            </button>
+                        </form>
+                        {% else %}
+                        <span class="metric-label">Sin acción</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state">
+                            <i class="bi bi-receipt-cutoff"></i>
+                            <p class="mb-0">No hay cuotas para los filtros actuales.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

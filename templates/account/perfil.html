@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi Perfil - Club Deportivo{% endblock %}
+
+{% block content %}
+<div class="layout-container section-space-sm">
+    <div class="section-toolbar">
+        <div>
+            <span class="eyebrow mb-2"><i class="bi bi-person-vcard"></i> Perfil</span>
+            <h1 class="mb-0">Mi información personal</h1>
+        </div>
+        <a href="{% url 'accounts:dashboard' %}" class="btn btn-outline-secondary">Volver al panel</a>
+    </div>
+    
+    {% if socio %}
+    <div class="profile-grid">
+        <div class="profile-shell">
+            <span class="eyebrow mb-3"><i class="bi bi-person-lines-fill"></i> Datos</span>
+            <h2 class="mb-4">{{ socio.user.first_name }} {{ socio.user.last_name }}</h2>
+            <div class="profile-list">
+                <div class="profile-item"><span class="profile-label">Usuario</span><strong>{{ socio.user.username }}</strong></div>
+                <div class="profile-item"><span class="profile-label">Email</span><strong>{{ socio.user.email }}</strong></div>
+                <div class="profile-item"><span class="profile-label">Documento</span><strong>{{ socio.documento }}</strong></div>
+                <div class="profile-item"><span class="profile-label">Telefono</span><strong>{{ socio.telefono|default:"No informado" }}</strong></div>
+                <div class="profile-item"><span class="profile-label">Fecha de alta</span><strong>{{ socio.fecha_alta|date:"d/m/Y" }}</strong></div>
+            </div>
+        </div>
+        <div class="profile-shell">
+            <span class="eyebrow mb-3"><i class="bi bi-shield-check"></i> Estado</span>
+            <div class="metric-card-value mb-3">{{ socio.get_estado_display }}</div>
+            <span class="badge bg-{% if socio.estado == 'ACTIVO' %}success{% elif socio.estado == 'PENDIENTE' %}warning{% else %}secondary{% endif %}">{{ socio.get_estado_display }}</span>
+            <div class="notice-card mt-4">Tus datos personales y estado como socio están centralizados para que la administración pueda gestionarlos con claridad.</div>
+        </div>
+    </div>
+    {% else %}
+    <div class="notice-card empty-state">
+        <i class="bi bi-person-x"></i>
+        <p class="mb-0">No tenés un perfil de socio asociado.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

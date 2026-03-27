@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel Admin{% endblock %}
+
+{% block body_class %}site-shell admin-shell{% endblock %}
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg navbar-dark admin-shell-nav">
+    <div class="container-fluid px-0">
+        <a class="navbar-brand" href="{% url 'admin_panel:dashboard' %}">
+            <span class="brand-mark"><i class="bi bi-command"></i></span>
+            <span class="brand-copy admin-brand-wrap">
+                <span class="brand-wordmark">Panel Admin</span>
+                <span class="brand-subtitle">Operacion y control del club</span>
+            </span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="adminNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'admin_panel:dashboard' %}">Dashboard</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Socios</a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{% url 'admin_panel:socios_list' %}">Lista</a></li>
+                        <li><a class="dropdown-item" href="{% url 'admin_panel:socio_create' %}">Nuevo Socio</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'admin_panel:cuotas_list' %}">Cuotas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'admin_panel:comunicaciones_list' %}">Comunicaciones</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'admin:index' %}">Django Admin</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'public_site:home' %}">Ver Sitio</a>
+                </li>
+                <li class="nav-item">
+                    <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link btn btn-link">Salir</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block main_class %}admin-shell-main{% endblock %}
+
+{% block footer %}{% endblock %}

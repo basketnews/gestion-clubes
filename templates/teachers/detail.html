@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ profesor.nombre }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'teachers:list' %}">Profesores</a></li>
+            <li class="breadcrumb-item active">{{ profesor.nombre }}</li>
+        </ol>
+    </nav>
+    
+    <div class="row">
+        <div class="col-md-4 text-center">
+            {% if profesor.foto %}
+                <img src="{{ profesor.foto.url }}" alt="{{ profesor.nombre }}" 
+                     class="rounded-circle mb-3 shadow" style="width: 200px; height: 200px; object-fit: cover;">
+            {% else %}
+                <div class="rounded-circle bg-secondary d-inline-flex align-items-center justify-content-center mb-3" style="width: 200px; height: 200px;">
+                    <span class="text-white display-3">{{ profesor.nombre.0 }}</span>
+                </div>
+            {% endif %}
+            <h2>{{ profesor.nombre }}</h2>
+            <p class="text-muted">{{ profesor.disciplina }}</p>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-person"></i> Sobre el/la Profesor/a</h5>
+                </div>
+                <div class="card-body">
+                    {% if profesor.bio %}
+                        <p>{{ profesor.bio|linebreaks }}</p>
+                    {% else %}
+                        <p class="text-muted mb-0">Biografía no disponible.</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            {% if actividades %}
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-calendar-check"></i> Actividades que Dicta</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        {% for actividad in actividades %}
+                        <a href="{% url 'activities:detail' actividad.pk %}" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between align-items-center">
+                                <h5 class="mb-1">{{ actividad.nombre }}</h5>
+                                <span class="badge bg-primary">${{ actividad.precio }}</span>
+                            </div>
+                            <p class="mb-1">{{ actividad.descripcion|truncatechars:100 }}</p>
+                            <small>{{ actividad.horarios.count }} horario(s)</small>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Actividades{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4"><i class="bi bi-calendar-check"></i> Nuestras Actividades</h1>
+    
+    {% if actividades %}
+    <div class="row">
+        {% for actividad in actividades %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                {% if actividad.imagen %}
+                    <img src="{{ actividad.imagen.url }}" class="card-img-top" alt="{{ actividad.nombre }}" style="height: 150px; object-fit: cover;">
+                {% else %}
+                    <div class="card-img-top bg-gradient d-flex align-items-center justify-content-center" style="height: 150px; background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);">
+                        <i class="bi bi-calendar-event text-white" style="font-size: 3rem;"></i>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ actividad.nombre }}</h5>
+                    <p class="card-text text-muted">{{ actividad.descripcion|truncatechars:80 }}</p>
+                    <p class="card-text">
+                        <strong class="text-primary fs-5">${{ actividad.precio }}</strong>
+                        <small class="text-muted">/ {{ actividad.get_frecuencia_pago_display|lower }}</small>
+                    </p>
+                    {% if actividad.profesor %}
+                        <p class="card-text">
+                            <small><i class="bi bi-person"></i> {{ actividad.profesor.nombre }}</small>
+                        </p>
+                    {% endif %}
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a href="{% url 'activities:detail' actividad.pk %}" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-info-circle"></i> Ver más
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info mt-4">
+        <i class="bi bi-info-circle"></i> No hay actividades disponibles en este momento.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
