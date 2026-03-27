@@ -3,9 +3,15 @@
 <nav class="navbar navbar-expand-lg navbar-light site-navbar">
     <div class="container-fluid px-0">
         <a class="navbar-brand" href="{% url 'public_site:home' %}">
-            <span class="brand-mark"><i class="bi bi-activity"></i></span>
+            <span class="brand-mark">
+                {% if club_config and club_config.logo %}
+                    <img src="{{ club_config.logo.url }}" alt="{{ club_config.nombre_club|default:'Club Deportivo' }}" class="brand-mark-image">
+                {% else %}
+                    <i class="bi bi-activity"></i>
+                {% endif %}
+            </span>
             <span class="brand-copy">
-                <span class="brand-wordmark">Club Deportivo</span>
+                <span class="brand-wordmark">{{ club_config.nombre_club|default:"Club Deportivo" }}</span>
                 <span class="brand-subtitle">Movimiento, bienestar y comunidad</span>
             </span>
         </a>

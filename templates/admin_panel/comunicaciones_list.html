@@ -3,41 +3,55 @@
 {% block title %}Comunicaciones{% endblock %}
 
 {% block content %}
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1><i class="bi bi-envelope"></i> Comunicaciones</h1>
+<div class="layout-container section-space-sm">
+    <div class="section-toolbar">
+        <div>
+            <span class="eyebrow mb-2"><i class="bi bi-envelope"></i> Comunicaciones</span>
+            <h1 class="mb-0">Comunicaciones</h1>
+        </div>
         <a href="{% url 'admin_panel:comunicacion_create' %}" class="btn btn-primary">
             <i class="bi bi-plus-circle"></i> Nueva Comunicación
         </a>
     </div>
-    
-    <table class="table table-striped table-hover">
-        <thead class="table-dark">
-            <tr>
-                <th>Título</th>
-                <th>Tipo</th>
-                <th>Destinos</th>
-                <th>Fecha</th>
-            </tr>
-        </thead>
-        <tbody>
+
+    {% if comunicaciones %}
+    <div class="data-grid-shell">
+        <div class="data-grid compact" style="--data-grid-template: minmax(0, 1.6fr) minmax(160px, 0.8fr) minmax(110px, 0.55fr) minmax(170px, 0.8fr);">
+            <div class="data-grid-header">
+                <div>Título</div>
+                <div>Tipo</div>
+                <div>Destinos</div>
+                <div>Fecha</div>
+            </div>
             {% for com in comunicaciones %}
-            <tr>
-                <td>{{ com.titulo }}</td>
-                <td>
+            <article class="data-grid-row compact-row">
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Título</span>
+                    <strong>{{ com.titulo }}</strong>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Tipo</span>
                     <span class="badge bg-{% if com.tipo_destino == 'GENERAL' %}info{% else %}secondary{% endif %}">
                         {{ com.get_tipo_destino_display }}
                     </span>
-                </td>
-                <td>{{ com.destinos.count }}</td>
-                <td>{{ com.fecha_envio|date:"d/m/Y H:i" }}</td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="4" class="text-center text-muted py-4">No hay comunicaciones</td>
-            </tr>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Destinos</span>
+                    <span class="data-grid-value">{{ com.destinos.count }}</span>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Fecha</span>
+                    <span class="data-grid-value">{{ com.fecha_envio|date:"d/m/Y H:i" }}</span>
+                </div>
+            </article>
             {% endfor %}
-        </tbody>
-    </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="notice-card empty-state">
+        <i class="bi bi-inbox"></i>
+        <p class="mb-0">No hay comunicaciones</p>
+    </div>
+    {% endif %}
 </div>
 {% endblock %}

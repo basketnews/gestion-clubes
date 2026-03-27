@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Mi Panel{% endblock %}
+{% block title %}Mi Panel - {{ club_config.nombre_club|default:"Club Deportivo" }}{% endblock %}
 
 {% block content %}
 <div class="layout-container section-space-sm">
@@ -12,7 +12,7 @@
                 <h1 class="mb-3">Hola, {{ user.first_name|default:user.username }}. Todo lo importante de tu experiencia deportiva vive acá.</h1>
                 <p class="hero-copy mb-4">Revisá tu estado como socio, la situación de tu cuota y las comunicaciones del club desde un entorno más claro, más calmo y más profesional.</p>
                 <div class="hero-actions">
-                    <a href="{% url 'accounts:perfil' %}" class="btn btn-primary">Actualizar mi perfil</a>
+                    <a href="{% url 'accounts:perfil' %}" class="btn btn-primary">Actualizar mis datos</a>
                     <a href="{% url 'accounts:comunicaciones' %}" class="btn btn-outline-primary">Abrir comunicaciones</a>
                 </div>
             </div>
@@ -49,7 +49,7 @@
                 <div class="profile-item"><span class="profile-label">Telefono</span><strong>{{ socio.telefono|default:"-" }}</strong></div>
             </div>
             <div class="split-actions mt-4">
-                <a href="{% url 'accounts:perfil' %}" class="btn btn-outline-primary">Editar datos</a>
+                <a href="{% url 'accounts:perfil' %}" class="btn btn-outline-primary">Editar teléfono y fecha de nacimiento</a>
             </div>
         </div>
 

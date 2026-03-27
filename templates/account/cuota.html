@@ -58,39 +58,45 @@
         <a href="{% url 'accounts:dashboard' %}" class="btn btn-outline-secondary">Volver al panel</a>
     </div>
 
-    <div class="table-shell">
-        <table class="table table-hover align-middle">
-            <thead>
-                <tr>
-                    <th>Período</th>
-                    <th>Monto</th>
-                    <th>Estado</th>
-                    <th>Fecha de Pago</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for cuota in cuotas %}
-                <tr>
-                    <td>{{ cuota.periodo }}</td>
-                    <td>${{ cuota.monto }}</td>
-                    <td>
-                        <span class="badge bg-{% if cuota.estado == 'PAGADA' %}success{% elif cuota.estado == 'VENCIDA' %}danger{% else %}warning{% endif %}">{{ cuota.get_estado_display }}</span>
-                    </td>
-                    <td>{{ cuota.fecha_pago|date:"d/m/Y"|default:"-" }}</td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="4">
-                        <div class="empty-state">
-                            <i class="bi bi-receipt"></i>
-                            <p class="mb-0">No hay cuotas registradas por el momento.</p>
-                        </div>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    {% if cuotas %}
+    <div class="data-grid-shell">
+        <div class="data-grid compact" style="--data-grid-template: minmax(0, 1fr) minmax(140px, 0.8fr) minmax(140px, 0.9fr) minmax(160px, 0.9fr);">
+            <div class="data-grid-header">
+                <div>Período</div>
+                <div>Monto</div>
+                <div>Estado</div>
+                <div>Fecha de Pago</div>
+            </div>
+            {% for cuota in cuotas %}
+            <article class="data-grid-row compact-row">
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Período</span>
+                    <strong>{{ cuota.periodo }}</strong>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Monto</span>
+                    <span class="data-grid-value">${{ cuota.monto }}</span>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Estado</span>
+                    <span class="badge bg-{% if cuota.estado == 'PAGADA' %}success{% elif cuota.estado == 'VENCIDA' %}danger{% else %}warning{% endif %}">{{ cuota.get_estado_display }}</span>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Fecha de Pago</span>
+                    <span class="data-grid-value">{{ cuota.fecha_pago|date:"d/m/Y"|default:"-" }}</span>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
     </div>
+    {% else %}
+    <div class="data-grid-shell">
+        <div class="data-grid-empty empty-state">
+            <i class="bi bi-receipt"></i>
+            <p class="mb-0">No hay cuotas registradas por el momento.</p>
+        </div>
+    </div>
+    {% endif %}
     
 </div>
 {% endblock %}

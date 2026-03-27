@@ -49,60 +49,74 @@
             <a href="{% url 'admin_panel:cuotas_list' %}" class="btn btn-outline-secondary w-100">
                 <i class="bi bi-x-circle"></i> Limpiar
             </a>
+        </div>
     </form>
     
-    <div class="table-shell">
-        <table class="table table-hover align-middle">
-            <thead>
-                <tr>
-                    <th>Socio</th>
-                    <th>DNI</th>
-                    <th>Período</th>
-                    <th>Monto</th>
-                    <th>Estado</th>
-                    <th>Vencimiento</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for cuota in cuotas %}
-                <tr>
-                    <td>
-                        <strong>{{ cuota.socio.user.get_full_name }}</strong>
-                        <div class="metric-label">{{ cuota.socio.user.email }}</div>
-                    </td>
-                    <td>{{ cuota.socio.documento }}</td>
-                    <td>{{ cuota.periodo }}</td>
-                    <td>${{ cuota.monto }}</td>
-                    <td>
-                        <span class="badge bg-{% if cuota.estado == 'PAGADA' %}success{% elif cuota.estado == 'VENCIDA' %}danger{% else %}warning{% endif %}">{{ cuota.get_estado_display }}</span>
-                    </td>
-                    <td>{{ cuota.fecha_vencimiento|date:"d/m/Y" }}</td>
-                    <td>
-                        {% if cuota.estado != 'PAGADA' %}
-                        <form method="post" action="{% url 'admin_panel:cuota_pagar' cuota.pk %}" class="d-inline">
+    {% if cuotas %}
+    <div class="data-grid-shell">
+        <div class="data-grid compact" style="--data-grid-template: minmax(0, 1.5fr) minmax(110px, 0.65fr) minmax(120px, 0.7fr) minmax(110px, 0.65fr) minmax(120px, 0.7fr) minmax(130px, 0.75fr) minmax(190px, 1fr);">
+            <div class="data-grid-header">
+                <div>Socio</div>
+                <div>DNI</div>
+                <div>Período</div>
+                <div>Monto</div>
+                <div>Estado</div>
+                <div>Vencimiento</div>
+                <div>Acciones</div>
+            </div>
+            {% for cuota in cuotas %}
+            <article class="data-grid-row compact-row">
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Socio</span>
+                    <strong>{{ cuota.socio.user.get_full_name }}</strong>
+                    <div class="metric-label">{{ cuota.socio.user.email }}</div>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">DNI</span>
+                    <span class="data-grid-value">{{ cuota.socio.documento }}</span>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Período</span>
+                    <span class="data-grid-value">{{ cuota.periodo }}</span>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Monto</span>
+                    <span class="data-grid-value">${{ cuota.monto }}</span>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Estado</span>
+                    <span class="badge bg-{% if cuota.estado == 'PAGADA' %}success{% elif cuota.estado == 'VENCIDA' %}danger{% else %}warning{% endif %}">{{ cuota.get_estado_display }}</span>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Vencimiento</span>
+                    <span class="data-grid-value">{{ cuota.fecha_vencimiento|date:"d/m/Y" }}</span>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Acciones</span>
+                    {% if cuota.estado != 'PAGADA' %}
+                    <div class="data-grid-actions">
+                        <form method="post" action="{% url 'admin_panel:cuota_pagar' cuota.pk %}">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-sm btn-success">
                                 <i class="bi bi-check-circle"></i> Marcar pagada
                             </button>
                         </form>
-                        {% else %}
-                        <span class="metric-label">Sin acción</span>
-                        {% endif %}
-                    </td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="7">
-                        <div class="empty-state">
-                            <i class="bi bi-receipt-cutoff"></i>
-                            <p class="mb-0">No hay cuotas para los filtros actuales.</p>
-                        </div>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                    </div>
+                    {% else %}
+                    <span class="metric-label">Sin acción</span>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
     </div>
+    {% else %}
+    <div class="data-grid-shell">
+        <div class="data-grid-empty empty-state">
+            <i class="bi bi-receipt-cutoff"></i>
+            <p class="mb-0">No hay cuotas para los filtros actuales.</p>
+        </div>
+    </div>
+    {% endif %}
 </div>
 {% endblock %}

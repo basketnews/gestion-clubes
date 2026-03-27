@@ -34,49 +34,60 @@
             <a href="{% url 'admin_panel:socios_list' %}" class="btn btn-outline-secondary">
                 <i class="bi bi-x-circle"></i> Limpiar
             </a>
+        </div>
     </form>
     
-    <div class="table-shell">
-        <table class="table table-hover align-middle">
-            <thead>
-                <tr>
-                    <th>Nombre</th>
-                    <th>Email</th>
-                    <th>DNI</th>
-                    <th>Estado</th>
-                    <th>Fecha de Alta</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for socio in socios %}
-                <tr>
-                    <td><strong>{{ socio.user.get_full_name }}</strong></td>
-                    <td>{{ socio.user.email }}</td>
-                    <td>{{ socio.documento }}</td>
-                    <td>
-                        <span class="badge bg-{% if socio.estado == 'ACTIVO' %}success{% elif socio.estado == 'PENDIENTE' %}warning{% else %}secondary{% endif %}">{{ socio.get_estado_display }}</span>
-                    </td>
-                    <td>{{ socio.fecha_alta|date:"d/m/Y" }}</td>
-                    <td>
-                        <div class="list-actions">
-                            <a href="{% url 'admin_panel:socio_detail' socio.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i> Ver</a>
-                            <a href="{% url 'admin_panel:socio_update' socio.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> Editar</a>
-                        </div>
-                    </td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="6">
-                        <div class="empty-state">
-                            <i class="bi bi-people"></i>
-                            <p class="mb-0">No hay socios que coincidan con los filtros actuales.</p>
-                        </div>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    {% if socios %}
+    <div class="data-grid-shell">
+        <div class="data-grid compact socios-data-grid" style="--data-grid-template: minmax(150px, 1.35fr) minmax(220px, 1.45fr) minmax(110px, 0.72fr) minmax(120px, 0.72fr) minmax(130px, 0.82fr) minmax(220px, 1.05fr);">
+            <div class="data-grid-header">
+                <div>Nombre</div>
+                <div>Email</div>
+                <div>DNI</div>
+                <div>Estado</div>
+                <div>Fecha de Alta</div>
+                <div>Acciones</div>
+            </div>
+            {% for socio in socios %}
+            <article class="data-grid-row compact-row">
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Nombre</span>
+                    <strong>{{ socio.user.get_full_name }}</strong>
+                </div>
+                <div class="data-grid-cell socios-email-cell">
+                    <span class="data-grid-label">Email</span>
+                    <span class="data-grid-value">{{ socio.user.email }}</span>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">DNI</span>
+                    <span class="data-grid-value">{{ socio.documento }}</span>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Estado</span>
+                    <span class="badge bg-{% if socio.estado == 'ACTIVO' %}success{% elif socio.estado == 'PENDIENTE' %}warning{% else %}secondary{% endif %}">{{ socio.get_estado_display }}</span>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Fecha de Alta</span>
+                    <span class="data-grid-value">{{ socio.fecha_alta|date:"d/m/Y" }}</span>
+                </div>
+                <div class="data-grid-cell">
+                    <span class="data-grid-label">Acciones</span>
+                    <div class="data-grid-actions socios-actions-inline">
+                        <a href="{% url 'admin_panel:socio_detail' socio.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i> Ver</a>
+                        <a href="{% url 'admin_panel:socio_update' socio.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> Editar</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
     </div>
+    {% else %}
+    <div class="data-grid-shell">
+        <div class="data-grid-empty empty-state">
+            <i class="bi bi-people"></i>
+            <p class="mb-0">No hay socios que coincidan con los filtros actuales.</p>
+        </div>
+    </div>
+    {% endif %}
 </div>
 {% endblock %}

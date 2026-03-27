@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Club Deportivo{% endblock %}
+{% block title %}{{ club_config.nombre_club|default:"Club Deportivo" }}{% endblock %}
 
 {% block content %}
 <section class="section-space-sm">
@@ -34,12 +34,44 @@
         <div class="d-grid gap-3">
             <div class="premium-card h-100">
                 <span class="eyebrow mb-3"><i class="bi bi-lightning-charge"></i> Vision</span>
-                {% if banners and banners.0.titulo %}
-                    <h3 class="section-card-title">{{ banners.0.titulo }}</h3>
-                    <p class="section-card-copy mb-4">{{ banners.0.subtitulo|default:"Un club donde entrenar bien, organizarte mejor y sentir que cada interacción fue pensada con criterio." }}</p>
-                    {% if banners.0.url_boton %}
-                        <a href="{{ banners.0.url_boton }}" class="btn btn-outline-primary">{{ banners.0.texto_boton|default:"Descubrir más" }}</a>
-                    {% endif %}
+                {% if banners %}
+                    <div id="homeBannerCarousel" class="carousel slide banner-carousel" data-bs-ride="carousel">
+                        {% if banners|length > 1 %}
+                        <div class="carousel-indicators banner-carousel-indicators">
+                            {% for banner in banners %}
+                            <button type="button" data-bs-target="#homeBannerCarousel" data-bs-slide-to="{{ forloop.counter0 }}" class="{% if forloop.first %}active{% endif %}" {% if forloop.first %}aria-current="true"{% endif %} aria-label="Banner {{ forloop.counter }}"></button>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div class="carousel-inner">
+                            {% for banner in banners %}
+                            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                {% if banner.imagen %}
+                                <img src="{{ banner.imagen.url }}" class="banner-carousel-image" alt="{{ banner.titulo|default:club_config.nombre_club|default:'Banner del club' }}">
+                                {% endif %}
+                                <div class="banner-carousel-copy {% if not banner.imagen %}banner-carousel-copy-noimage{% endif %}">
+                                    <h3 class="section-card-title">{{ banner.titulo|default:"Una experiencia deportiva mejor diseñada." }}</h3>
+                                    <p class="section-card-copy mb-4">{{ banner.subtitulo|default:"Un club donde entrenar bien, organizarte mejor y sentir que cada interacción fue pensada con criterio." }}</p>
+                                    {% if banner.url_boton %}
+                                        <a href="{{ banner.url_boton }}" class="btn btn-outline-primary banner-cta">{{ banner.texto_boton|default:"Descubrir más" }}</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        {% if banners|length > 1 %}
+                        <button class="carousel-control-prev banner-carousel-control" type="button" data-bs-target="#homeBannerCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Anterior</span>
+                        </button>
+                        <button class="carousel-control-next banner-carousel-control" type="button" data-bs-target="#homeBannerCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Siguiente</span>
+                        </button>
+                        {% endif %}
+                    </div>
                 {% else %}
                     <h3 class="section-card-title">Una experiencia deportiva mejor diseñada.</h3>
                     <p class="section-card-copy mb-0">Menos fricción, más claridad y una propuesta visual a la altura de un club que quiere crecer con orden y calidad.</p>
@@ -48,9 +80,9 @@
             <div class="premium-card h-100">
                 <span class="eyebrow mb-3"><i class="bi bi-geo-alt"></i> Presencia</span>
                 <div class="profile-list">
-                    <div class="profile-item"><span class="profile-label">Direccion</span><strong>{{ config.direccion|default:"A definir" }}</strong></div>
-                    <div class="profile-item"><span class="profile-label">Telefono</span><strong>{{ config.telefono|default:"A definir" }}</strong></div>
-                    <div class="profile-item"><span class="profile-label">Email</span><strong>{{ config.email|default:"info@gestionclubes.com" }}</strong></div>
+                    <div class="profile-item"><span class="profile-label">Direccion</span><strong>{{ club_config.direccion|default:"A definir" }}</strong></div>
+                    <div class="profile-item"><span class="profile-label">Telefono</span><strong>{{ club_config.telefono|default:"A definir" }}</strong></div>
+                    <div class="profile-item"><span class="profile-label">Email</span><strong>{{ club_config.email|default:"info@gestionclubes.com" }}</strong></div>
                 </div>
             </div>
         </div>
@@ -64,7 +96,7 @@
                 <span class="eyebrow mb-3"><i class="bi bi-grid"></i> Actividades</span>
                 <h2>Propuestas para todas las edades, con un criterio claro y profesores visibles.</h2>
             </div>
-            <a href="{% url 'activities:list' %}" class="btn btn-outline-primary">Ver todas</a>
+            <a href="{% url 'activities:list' %}" class="btn btn-outline-primary btn-nowrap">Ver todas</a>
         </div>
 
         {% if actividades %}

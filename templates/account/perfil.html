@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Mi Perfil - Club Deportivo{% endblock %}
+{% block title %}Mi Perfil - {{ club_config.nombre_club|default:"Club Deportivo" }}{% endblock %}
 
 {% block content %}
 <div class="layout-container section-space-sm">
@@ -26,10 +26,42 @@
             </div>
         </div>
         <div class="profile-shell">
-            <span class="eyebrow mb-3"><i class="bi bi-shield-check"></i> Estado</span>
-            <div class="metric-card-value mb-3">{{ socio.get_estado_display }}</div>
-            <span class="badge bg-{% if socio.estado == 'ACTIVO' %}success{% elif socio.estado == 'PENDIENTE' %}warning{% else %}secondary{% endif %}">{{ socio.get_estado_display }}</span>
-            <div class="notice-card mt-4">Tus datos personales y estado como socio están centralizados para que la administración pueda gestionarlos con claridad.</div>
+            <span class="eyebrow mb-3"><i class="bi bi-pencil-square"></i> Editar perfil</span>
+            <h2 class="mb-2">Actualizá tus datos disponibles</h2>
+            <p class="form-section-copy">Podés mantener al día tu teléfono y fecha de nacimiento desde este panel.</p>
+            <form method="post" class="admin-form-shell">
+                {% csrf_token %}
+                <div>
+                    <label for="{{ form.telefono.id_for_label }}" class="form-label">{{ form.telefono.label }}</label>
+                    {{ form.telefono }}
+                    {% if form.telefono.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.telefono.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                <div>
+                    <label for="{{ form.fecha_nacimiento.id_for_label }}" class="form-label">{{ form.fecha_nacimiento.label }}</label>
+                    {{ form.fecha_nacimiento }}
+                    {% if form.fecha_nacimiento.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.fecha_nacimiento.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                <div class="notice-card">
+                    <strong class="d-block mb-2">Dato importante</strong>
+                    <p class="mb-0">El nombre, email, documento y estado del socio siguen administrándose desde el club. Si necesitás cambiar esos datos, contactá a la administración.</p>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle"></i> Guardar cambios</button>
+                    <a href="{% url 'accounts:dashboard' %}" class="btn btn-outline-secondary">Volver al panel</a>
+                </div>
+            </form>
         </div>
     </div>
     {% else %}

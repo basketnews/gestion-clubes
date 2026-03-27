@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Iniciar Sesion - Club Deportivo{% endblock %}
+{% block title %}Iniciar Sesion - {{ club_config.nombre_club|default:"Club Deportivo" }}{% endblock %}
 
 {% block content %}
 <div class="layout-container section-space-sm page-top-space">

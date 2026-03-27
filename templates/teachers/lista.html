@@ -5,26 +5,28 @@
 {% block content %}
 <div class="container mt-4">
     <h1 class="mb-4"><i class="bi bi-people"></i> Nuestros Profesores</h1>
-    
+
     {% if profesores %}
     <div class="row">
         {% for profesor in profesores %}
         <div class="col-md-4 mb-4">
-            <div class="card h-100 shadow-sm text-center">
-                {% if profesor.foto %}
-                    <img src="{{ profesor.foto.url }}" class="card-img-top" alt="{{ profesor.nombre }}" style="height: 200px; object-fit: cover;">
-                {% else %}
-                    <div class="card-img-top bg-gradient d-flex align-items-center justify-content-center" style="height: 200px; background: linear-gradient(135deg, #20c997 0%, #17a2b8 100%);">
-                        <span class="text-white display-2">{{ profesor.nombre.0 }}</span>
-                    </div>
-                {% endif %}
+            <div class="card teacher-card h-100 shadow-sm text-center">
                 <div class="card-body">
+                    <div class="teacher-card-avatar-wrap">
+                        {% if profesor.foto %}
+                            <img src="{{ profesor.foto.url }}" class="teacher-card-avatar rounded-circle shadow" alt="{{ profesor.nombre }}">
+                        {% else %}
+                            <div class="teacher-card-avatar teacher-card-avatar-fallback rounded-circle shadow">
+                                <span>{{ profesor.nombre.0 }}</span>
+                            </div>
+                        {% endif %}
+                    </div>
                     <h5 class="card-title">{{ profesor.nombre }}</h5>
                     <p class="card-text">
                         <span class="badge bg-info">{{ profesor.disciplina }}</span>
                     </p>
                     {% if profesor.bio %}
-                        <p class="card-text text-muted">{{ profesor.bio|truncatechars:80 }}</p>
+                        <p class="card-text text-muted teacher-card-copy">{{ profesor.bio|truncatechars:80 }}</p>
                     {% endif %}
                 </div>
                 <div class="card-footer bg-white border-top-0">

@@ -45,16 +45,29 @@
                     <h5 class="mb-0"><i class="bi bi-calendar-check"></i> Actividades que Dicta</h5>
                 </div>
                 <div class="card-body">
-                    <div class="list-group">
+                    <div class="content-grid">
                         {% for actividad in actividades %}
-                        <a href="{% url 'activities:detail' actividad.pk %}" class="list-group-item list-group-item-action">
-                            <div class="d-flex w-100 justify-content-between align-items-center">
-                                <h5 class="mb-1">{{ actividad.nombre }}</h5>
+                        <article class="premium-card h-100">
+                            <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                                <div>
+                                    <h5 class="mb-1">
+                                        <a href="{% url 'activities:detail' actividad.pk %}" class="text-decoration-none text-reset">{{ actividad.nombre }}</a>
+                                    </h5>
+                                    <p class="text-muted mb-0">{{ actividad.descripcion|truncatechars:100 }}</p>
+                                </div>
                                 <span class="badge bg-primary">${{ actividad.precio }}</span>
                             </div>
-                            <p class="mb-1">{{ actividad.descripcion|truncatechars:100 }}</p>
-                            <small>{{ actividad.horarios.count }} horario(s)</small>
-                        </a>
+                            <div class="profile-list">
+                                <div class="profile-item">
+                                    <span class="profile-label">Horarios</span>
+                                    <strong>{{ actividad.horarios.count }} horario(s)</strong>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">Detalle</span>
+                                    <a href="{% url 'activities:detail' actividad.pk %}" class="btn btn-outline-primary btn-sm">Ver actividad</a>
+                                </div>
+                            </div>
+                        </article>
                         {% endfor %}
                     </div>
                 </div>
